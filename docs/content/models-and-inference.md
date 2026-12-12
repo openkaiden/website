@@ -11,8 +11,8 @@ Kaiden provides ready-to-use integrations for all major model providers. Adding 
 
 The Models section covers four areas:
 
-- **LLM Providers** — cloud APIs (Claude, Mistral, Gemini, Vertex AI, OpenAI-compatible endpoints)
-- **Local** — models running on your machine via Ollama or RamaLama
+- **LLM Providers** — cloud APIs (Claude, Mistral, Gemini, Vertex AI, Cursor, OpenAI-compatible endpoints)
+- **Local** — models running on your machine via Ollama, RamaLama, or Podman AI Lab
 - **In-house** — models hosted on an enterprise OpenShift AI cluster
 - **Semantic Routers** — smart routing rules that direct requests to the right model based on content
 
@@ -30,11 +30,12 @@ Kaiden ships with extensions for the following cloud providers:
 |---|---|---|
 | **Claude** | Cloud | Anthropic API. Supports custom base URLs. |
 | **Mistral** | Cloud | Mistral API. |
-| **Gemini** | Cloud | Google Gemini API. |
+| **Gemini** | Cloud | Google Gemini API. A free-tier key can be used. |
 | **Vertex AI** | Cloud | Google Cloud — runs Anthropic Claude models (claude-opus-4, claude-sonnet-4, claude-haiku-4) on your GCP project. Authenticates via Application Default Credentials. |
+| **Cursor** | Cloud | Cursor API. Provide a Cursor API key (`CURSOR_API_KEY`). |
 | **OpenAI Compatible** | Cloud / Self-hosted | Any API that speaks the OpenAI protocol — OpenAI itself, Azure OpenAI, or any self-hosted endpoint. Provide a base URL and API key. |
 
-Clicking a provider card opens its configuration: API key, base URL (for OpenAI Compatible and Vertex AI), and which models to make available to agents.
+Clicking a provider card opens its configuration: API key, base URL (for Claude and OpenAI Compatible), Google Cloud project ID, region, and credentials file (for Vertex AI), and which models to make available to agents.
 
 **How model calls are secured:** When an agent inside a sandbox calls an LLM, the request goes through Kaiden's internal routing layer rather than directly to the cloud. Your API key is injected at that layer. The agent makes a standard API call; it never handles the key directly. Rotating a key in the Secret Vault takes effect immediately across all running sandboxes — no restarts needed.
 
@@ -51,6 +52,8 @@ Kaiden detects local runtimes automatically — Ollama and RamaLama only appear 
 **Ollama** — a local model server. When detected and running (shown as `Running · 127.0.0.1:11434`), any model you've pulled in Ollama appears in the model picker for sandboxes. Models run entirely on your machine; no data leaves your network.
 
 **RamaLama** — an open-source local model runner. Shows as `Installed · Not running` when installed but not started. Start it from this panel to make its models available.
+
+**Podman AI Lab** — models served by Podman AI Lab are registered with Kaiden and made available to sandboxes.
 
 The page shows which models are currently loaded in memory with their RAM usage. Large models require significant VRAM; Kaiden shows you what's loaded so you can manage memory.
 
