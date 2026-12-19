@@ -11,7 +11,7 @@ Settings is accessible from the gear icon at the bottom of the left navigation b
 
 ## Resources
 
-The Resources page lists every AI provider extension that is installed. Each provider appears as a card. The right column of each card shows the named connections that have already been configured for that provider, or a **Create new …** button to configure it for the first time.
+The Resources page lists every AI provider extension that is installed. Each provider appears as a card. The right column of each card shows the named connections that have already been configured for that provider, or a **Create new ...** button to configure it for the first time.
 
 Provider extensions available:
 
@@ -19,12 +19,15 @@ Provider extensions available:
 |---|---|
 | **Vertex AI** | Google Cloud Vertex AI |
 | **RamaLama** | Local RamaLama inference server |
+| **Podman AI Lab** | Models served by Podman AI Lab |
 | **OpenShift AI** | Red Hat OpenShift AI cluster |
 | **OpenAI** | OpenAI API (or any OpenAI-compatible endpoint) |
 | **Ollama** | Local Ollama inference server |
 | **Mistral** | Mistral AI API |
 | **Milvus** | Milvus / Zilliz vector database (used by Knowledges) |
+| **Gemini** | Google Gemini API |
 | **Docling** | Docling document parser (used by Knowledges) |
+| **Cursor** | Cursor API |
 | **Container** | Container registry for sandbox images |
 | **Claude** | Anthropic Claude API |
 
@@ -63,6 +66,10 @@ Each entry shows the detected version and a delete icon. The bundled binaries ar
 
 Preferences has a search field and a set of sub-sections accessible from the left sub-navigation:
 
+### ACP Sessions
+
+Settings for ACP sessions.
+
 ### Agent Workspace
 
 - **Runtime** — override the container runtime used when creating agent workspaces.
@@ -79,6 +86,10 @@ Preferences has a search field and a set of sub-sections accessible from the lef
 - **Show Chat Window** — show or hide the chat panel.
 - **Max Attachment File Size** — maximum size in MB for file attachments in chat.
 
+### Docker Compatibility
+
+Docker compatibility settings.
+
 ### Editor
 
 Settings for the built-in code editor.
@@ -94,7 +105,13 @@ Custom binary paths for the OpenShell toolchain. Leave blank to use the bundled 
 - **Path** — custom path to the `openshell` binary.
 - **Path** — custom path to the `openshell-image-builder` binary.
 - **Path** — custom path to the `openshell-gateway` binary.
+- **Path** — custom path to the MXC `wxc-exec` binary (Windows only).
 - **Resolution** — the binary resolution order: a custom path set here is always checked first before the bundled binary, regardless of other settings.
+- **Poll Interval** — interval in seconds between OpenShell gateway state checks (default: `5`, range `1`–`3600`).
+
+### Extension: Addons catalog
+
+- **URL** — URL of the addons catalog (default: `https://addons.openkaiden.ai/api/addons.json`). Changes take effect after a restart.
 
 ### Extensions
 
@@ -108,6 +125,14 @@ Settings that apply across all installed extensions.
 
 Kubernetes cluster connection settings.
 
+### Local API server
+
+Settings for Kaiden's local API server.
+
+### MCP
+
+Model Context Protocol (MCP) settings.
+
 ### Minimize on login / Start on login
 
 Controls whether Kaiden launches at login and whether it starts minimised.
@@ -116,6 +141,38 @@ Controls whether Kaiden launches at login and whether it starts minimised.
 
 Re-run or reset the onboarding flow.
 
+### Registries
+
+Registry settings.
+
+### Skills
+
+Agent skills settings. See [Skills, MCP & Knowledge Bases](skills-mcp-knowledge).
+
 ### Tasks
 
 Background task settings.
+
+### Telemetry
+
+Telemetry settings.
+
+### Terminal
+
+Settings for the built-in terminal.
+
+### Tray Icon Color
+
+Tray icon color setting.
+
+### User Confirmation
+
+User confirmation settings.
+
+### Welcome
+
+Welcome screen settings.
+
+### Window
+
+Controls whether Kaiden saves the window position.
